@@ -59,3 +59,12 @@ sort: "Trier"
 
 # Label for the minimized group controls pill
 groups: "Groupes"
+
+# Hint shown on first run explaining the hold-to-customize gesture
+customize_hint: "Maintenez une section pour la personnaliser. Appuyez sur C pour basculer."
+
+# Button that dismisses the first-run customize hint
+got_it: "Compris"
+
+# Button that exits customize mode
+done: "Terminé"

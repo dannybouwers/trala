@@ -45,15 +45,6 @@ body {
     transition: width linear;
 }
 
-.fallback-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    font-size: 1.5rem;
-    color: white;
-}
-
 #service-grid > a {
     transition: opacity 0.3s ease, transform 0.3s ease;
 }
@@ -67,17 +58,13 @@ body {
     color: white;
 }
 
-.search-icon-greyscale {
-    filter: grayscale(100%);
-}
-
 /* --- Minimizable dashboard blocks --- */
 
 /*
  * Presentation for `ui-minimizable`, `ui-minimize-btn`, `ui-restore-pill`,
  * `ui-restore-pill-clock` and `#minimized-controls` lives in Tailwind utilities
- * (see web/html/index.html and web/js/trala.js). Only the two rules below cannot
- * be expressed as a single static utility class.
+ * (see web/html/index.html and web/js/trala.js). Only the rules below cannot be
+ * expressed as a single static utility class.
  */
 
 /* Keep minimized blocks hidden even though JS sets an inline display on #group-controls */
@@ -85,12 +72,35 @@ body {
     display: none !important;
 }
 
-/* Reveal the close button on devices without hover, where group-hover never triggers */
-@media (hover: none) {
-    .ui-minimize-btn {
-        opacity: 1;
-        scale: 1;
-        transform: none;
-        pointer-events: auto;
+/* Customize mode: reveal every close button, mark the editable blocks, gentle wiggle.
+ * The outline hugs each block (offset 0) so that blocks that sit flush against each
+ * other do not draw overlapping dashed rectangles. */
+.ui-customize .ui-minimize-btn {
+    opacity: 1;
+    scale: 1;
+    pointer-events: auto;
+    animation: ui-wiggle 1.2s ease-in-out infinite;
+}
+
+.ui-customize .ui-minimizable {
+    outline: 1px dashed rgb(0 0 0 / 0.25);
+    outline-offset: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+    .ui-customize .ui-minimizable {
+        outline-color: rgb(255 255 255 / 0.35);
+    }
+}
+
+/* Use the `rotate` property so the animation does not clobber Tailwind's `scale` */
+@keyframes ui-wiggle {
+    0%, 100% { rotate: -8deg; }
+    50% { rotate: 8deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ui-customize .ui-minimize-btn {
+        animation: none;
     }
 }
