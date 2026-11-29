@@ -49,6 +49,9 @@ const expandCollapseAll = document.getElementById('expand-collapse-all');
 const multiHostBottons = document.getElementById('multi-host-buttons');
 const mixToggle = document.getElementById('mix-toggle');
 const minimizedControls = document.getElementById('minimized-controls');
+const customizeDoneButton = document.getElementById('customize-done');
+const customizeHintToast = document.getElementById('customize-hint');
+const customizeHintDismiss = document.getElementById('customize-hint-dismiss');
 
 let allServices = [];
 let allExpanded = true;
@@ -124,6 +127,9 @@ const updateClock = () => {
 // --- Minimizable dashboard blocks ---
 
 const MINIMIZED_STORAGE_KEY = 'uiMinimized';
+const CUSTOMIZE_HOLD_MS = 2000;
+const CUSTOMIZE_LONGPRESS_MS = 600;
+const CUSTOMIZE_HINT_KEY = 'uiCustomizeHintSeen';
 const MINIMIZE_CLOSE_ICON = '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18L18 6"/></svg>';
 const MINIMIZABLE_BLOCKS = [
     { key: 'greeting', id: 'greeting-header', clock: true, labelKey: 'restore' },
@@ -212,18 +218,152 @@ const restoreBlock = (key) => {
     if (key === 'search' && searchInput) searchInput.focus();
 };
 
+// --- Customize mode (hold gesture reveals the minimize buttons) ---
+
+let customizeModeActive = false;
+let customizeHintTimer = null;
+
+const isTextField = (element) => Boolean(element) && (
+    element.tagName === 'INPUT' ||
+    element.tagName === 'TEXTAREA' ||
+    element.tagName === 'SELECT' ||
+    element.isContentEditable
+);
+
+const hideCustomizeHint = () => {
+    if (customizeHintTimer) {
+        clearTimeout(customizeHintTimer);
+        customizeHintTimer = null;
+    }
+    if (customizeHintToast) customizeHintToast.classList.add('hidden');
+    try {
+        localStorage.setItem(CUSTOMIZE_HINT_KEY, '1');
+    } catch (error) {
+        // localStorage unavailable (e.g. Safari private mode); hint may reappear next load.
+    }
+};
+
+const showCustomizeHintOnce = () => {
+    if (!customizeHintToast) return;
+    let seen = false;
+    try {
+        seen = Boolean(localStorage.getItem(CUSTOMIZE_HINT_KEY));
+    } catch (error) {
+        seen = false;
+    }
+    if (seen) return;
+    customizeHintToast.classList.remove('hidden');
+    customizeHintTimer = setTimeout(hideCustomizeHint, 10000);
+};
+
+const setCustomizeMode = (active) => {
+    if (customizeModeActive === active) return;
+    customizeModeActive = active;
+    document.body.classList.toggle('ui-customize', active);
+    if (customizeDoneButton) customizeDoneButton.classList.toggle('hidden', !active);
+    if (active) hideCustomizeHint();
+};
+
+// Swallow the synthesised click that follows a fired long-press so the block's own button is not activated.
+const swallowNextClick = () => {
+    const handler = (event) => {
+        document.removeEventListener('click', handler, true);
+        event.preventDefault();
+        event.stopPropagation();
+    };
+    document.addEventListener('click', handler, true);
+    setTimeout(() => document.removeEventListener('click', handler, true), 700);
+};
+
+const attachCustomizeGestures = (block) => {
+    let dwellTimer = null;
+    let longPressTimer = null;
+
+    const clearDwell = () => {
+        if (dwellTimer) { clearTimeout(dwellTimer); dwellTimer = null; }
+    };
+    const clearLongPress = () => {
+        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+    };
+
+    if (window.matchMedia('(hover: hover)').matches) {
+        // Desktop dwell: hold the pointer over a block to enter customize mode.
+        block.addEventListener('pointerenter', () => {
+            if (customizeModeActive || block.contains(document.activeElement)) return;
+            clearDwell();
+            dwellTimer = setTimeout(() => {
+                dwellTimer = null;
+                if (block.contains(document.activeElement)) return;
+                setCustomizeMode(true);
+            }, CUSTOMIZE_HOLD_MS);
+        });
+        block.addEventListener('pointerleave', clearDwell);
+        block.addEventListener('focusin', clearDwell);
+    }
+
+    // Touch long-press; never intercept presses that start on a text field.
+    block.addEventListener('touchstart', (event) => {
+        if (customizeModeActive || isTextField(event.target)) return;
+        clearLongPress();
+        longPressTimer = setTimeout(() => {
+            longPressTimer = null;
+            setCustomizeMode(true);
+            swallowNextClick();
+        }, CUSTOMIZE_LONGPRESS_MS);
+    }, { passive: true });
+    block.addEventListener('touchmove', clearLongPress, { passive: true });
+    block.addEventListener('touchcancel', clearLongPress, { passive: true });
+    block.addEventListener('touchend', clearLongPress);
+
+    // Suppress the long-press callout/context menu, but keep it on text fields.
+    block.addEventListener('contextmenu', (event) => {
+        if (isTextField(event.target)) return;
+        event.preventDefault();
+    });
+};
+
+const initCustomizeMode = () => {
+    if (customizeDoneButton) {
+        customizeDoneButton.addEventListener('click', () => setCustomizeMode(false));
+    }
+    if (customizeHintDismiss) {
+        customizeHintDismiss.addEventListener('click', hideCustomizeHint);
+    }
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            if (customizeModeActive) setCustomizeMode(false);
+            return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (isTextField(event.target)) return;
+        if (event.key === 'c' || event.key === 'C') {
+            setCustomizeMode(!customizeModeActive);
+        }
+    });
+
+    // Clicking outside any block (or the Done button) leaves customize mode.
+    document.addEventListener('click', (event) => {
+        if (!customizeModeActive) return;
+        const target = event.target;
+        if (target && target.closest && (target.closest('.ui-minimizable') || target.closest('#customize-done'))) return;
+        setCustomizeMode(false);
+    }, true);
+};
+
 const initMinimize = () => {
     MINIMIZABLE_BLOCKS.forEach((config) => {
         const block = document.getElementById(config.id);
         if (!block || block.querySelector('.ui-minimize-btn')) return;
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = 'ui-minimize-btn absolute -top-2 -right-2 z-10 flex h-[22px] w-[22px] items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 opacity-0 scale-90 pointer-events-none transition duration-150 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:scale-100 group-focus-within:pointer-events-auto focus-visible:ring-2 focus-visible:ring-blue-500';
+        button.className = 'ui-minimize-btn absolute -top-2 -right-2 z-10 flex h-[22px] w-[22px] items-center justify-center rounded-full border border-gray-300 bg-white text-gray-600 opacity-0 scale-90 pointer-events-none transition duration-150 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 focus-visible:ring-2 focus-visible:ring-blue-500';
         button.title = getTranslation('minimize');
         button.setAttribute('aria-label', getTranslation('minimize'));
         button.innerHTML = MINIMIZE_CLOSE_ICON;
         button.addEventListener('click', () => minimizeBlock(config.key));
         block.appendChild(button);
+        attachCustomizeGestures(block);
     });
 
     readMinimizedKeys().forEach((key) => {
@@ -256,7 +396,7 @@ const createServiceCard = (service) => {
     const firstLetter = service.Name.charAt(0).toUpperCase();
     const bgColor = getColorFromString(service.Name);
 
-    card.innerHTML = `<div class="flex flex-col items-center text-center"><div class="w-16 h-16 mb-4 flex items-center justify-center rounded-lg overflow-hidden"><img class="w-full h-full object-contain icon-img" src="${escapeHtml(service.icon)}" alt="Icon for ${escapeHtml(service.Name)}" style="display: block;" /><div class="fallback-icon w-full h-full ${bgColor}" style="display: none;">${escapeHtml(firstLetter)}</div></div><p class="font-semibold truncate w-full" title="${escapeHtml(service.Name)}">${escapeHtml(service.Name)}</p><p class="text-xs text-gray-500 dark:text-gray-400 truncate w-full" title="${escapeHtml(service.url)}">${escapeHtml(service.url.replace('https://', ''))}</p></div>`;
+    card.innerHTML = `<div class="flex flex-col items-center text-center"><div class="w-16 h-16 mb-4 flex items-center justify-center rounded-lg overflow-hidden"><img class="w-full h-full object-contain icon-img" src="${escapeHtml(service.icon)}" alt="Icon for ${escapeHtml(service.Name)}" style="display: block;" /><div class="fallback-icon flex items-center justify-center font-semibold text-2xl text-white w-full h-full ${bgColor}" style="display: none;">${escapeHtml(firstLetter)}</div></div><p class="font-semibold truncate w-full" title="${escapeHtml(service.Name)}">${escapeHtml(service.Name)}</p><p class="text-xs text-gray-500 dark:text-gray-400 truncate w-full" title="${escapeHtml(service.url)}">${escapeHtml(service.url.replace('https://', ''))}</p></div>`;
 
     const img = card.querySelector('.icon-img');
     const fallback = card.querySelector('.fallback-icon');
@@ -529,7 +669,7 @@ const initialize = () => {
                 // Update search icon if available
                 if (SEARCH_ENGINE_ICON_URL) {
                     searchIcon.src = SEARCH_ENGINE_ICON_URL;
-                    searchIcon.className = 'w-5 h-5 opacity-70 search-icon-greyscale';
+                    searchIcon.className = 'w-5 h-5 opacity-70 grayscale';
                     searchIcon.style.display = 'block';
                     searchIconFallback.style.display = 'none';
 
@@ -593,6 +733,8 @@ const initialize = () => {
         await fetchApplicationStatus();
 
         initMinimize();
+        initCustomizeMode();
+        showCustomizeHintOnce();
 
         updateGreeting();
         updateClock();

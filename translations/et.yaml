@@ -20,3 +20,6 @@ minimize: Minimeeri
 restore: Taasta
 sort: Sorteeri
 groups: Rühmad
+customize_hint: Hoia jaotist kohandamiseks. Vajuta C, et lülitada.
+got_it: Selge
+done: Valmis
