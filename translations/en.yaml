@@ -51,3 +51,24 @@ uncategorized: "Uncategorized"
 
 # Fallback group name for unknown host names
 unknown: "Unknown"
+
+# Tooltip for the button that minimizes a dashboard block
+minimize: "Minimize"
+
+# Tooltip for restoring a minimized dashboard block
+restore: "Restore"
+
+# Label for the minimized sort controls pill
+sort: "Sort"
+
+# Label for the minimized group controls pill
+groups: "Groups"
+
+# Hint shown on first run explaining the hold-to-customize gesture
+customize_hint: "Hold a section to customize. Press C to toggle."
+
+# Button that dismisses the first-run customize hint
+got_it: "Got it"
+
+# Button that exits customize mode
+done: "Done"

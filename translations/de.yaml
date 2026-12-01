@@ -45,3 +45,24 @@ expand_collapse_all: "Alle aus-/einklappen"
 
 # Fallback group name for uncategorized services
 uncategorized: "Nicht kategorisiert"
+
+# Tooltip for the button that minimizes a dashboard block
+minimize: "Minimieren"
+
+# Tooltip for restoring a minimized dashboard block
+restore: "Wiederherstellen"
+
+# Label for the minimized sort controls pill
+sort: "Sortieren"
+
+# Label for the minimized group controls pill
+groups: "Gruppen"
+
+# Hint shown on first run explaining the hold-to-customize gesture
+customize_hint: "Halte einen Abschnitt gedrückt zum Anpassen. Drücke C zum Umschalten."
+
+# Button that dismisses the first-run customize hint
+got_it: "Verstanden"
+
+# Button that exits customize mode
+done: "Fertig"

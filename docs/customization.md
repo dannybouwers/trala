@@ -149,6 +149,57 @@ Host and group containers only exist in multi-host and grouped views respectivel
 }
 ```
 
+## Minimizable blocks
+
+Greeting + clock, search bar, sort controls, and group controls can each be minimized at runtime. Minimizing is a deliberate **customize mode** rather than a per-block hover control:
+
+- **Enter:** hold the pointer over any minimizable block for about 2 seconds (after a brief pause), or long-press a block for about 0.6 seconds on touch. A one-time toast on the first run explains the gesture.
+- **While active:** customize mode stays on until you leave it; it does not depend on hover. Every block shows a small ✕ button and a dashed outline, and the close buttons gently wiggle. With `prefers-reduced-motion: reduce` set, the wiggle is replaced by the static outline.
+- **Minimize:** click (or tap) a block's ✕ button to collapse it into a pill in the fixed top-right cluster. Clicking a pill restores the block.
+- **Leave:** click or tap outside any block, press `Escape`, press `c` again, or use the **Done** button.
+
+You can also toggle customize mode from the keyboard: press `c`. This is ignored while you are typing in the search field (or another `input`/`textarea`/`select`/`contenteditable`) and while `Ctrl`/`Cmd`/`Alt` is held, so copying and pasting keep working.
+
+While customize mode is active, `<body>` carries the `ui-customize` class, which is a convenient hook for custom CSS.
+
+Minimized state is a per-browser, client-side preference stored in `localStorage` under the `uiMinimized` key — it is not a configuration option.
+
+> [!NOTE]
+> Because minimizing is stored per browser, clearing `localStorage` (or the `uiMinimized` key) restores every block. The first-run toast is tracked separately under the `uiCustomizeHintSeen` key.
+
+These class names are a stable interface for custom CSS and will not change between releases.
+
+| Element | Class / selector | Notes |
+|---------|------------------|-------|
+| Minimizable block | `ui-minimizable` | Added to `#greeting-header`, `#search-container`, `#sort-controls`, `#group-controls` |
+| Customize mode | `ui-customize` | Added to `<body>` while customize mode is active |
+| Minimized block | `ui-minimized` | Hides the block (`display: none !important`); add/remove only, never forced by config |
+| Close button | `ui-minimize-btn` | Injected into each block; shown while customize mode is active |
+| Pill cluster | `#minimized-controls` | Fixed top-right container; hidden while empty via the `hidden` class |
+| Restore pill | `ui-restore-pill` | One per minimized block; the greeting pill renders `ui-restore-pill-clock` |
+
+### Example: always show the close buttons
+
+The close buttons only appear while customize mode is active. To keep them visible at all times without entering customize mode:
+
+```css
+.ui-minimize-btn {
+  opacity: 1;
+  scale: 1;
+  pointer-events: auto;
+}
+```
+
+### Example: reposition the pill cluster
+
+```css
+#minimized-controls {
+  top: 0.5rem;
+  right: 0.5rem;
+  gap: 0.25rem;
+}
+```
+
 ## Theming
 
 Because your stylesheet loads last, you can override the built-in Tailwind utilities with your own selectors. For example, to change the accent colour of the logo:

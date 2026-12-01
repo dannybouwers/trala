@@ -19,6 +19,7 @@ Everything automatic can be overwritten with a single YAML configuration file, p
 - **Service Exclusion:** Hide specific services from the dashboard using router and entry point name exclusions.
 - **Live Search & Sort:** Instantly filter and sort your services by name, URL, or priority.
 - **External Search:** Use the search bar to quickly search the web with your configured search engine.
+- **Minimizable Blocks:** Hold a block to enter customize mode and collapse the greeting, search, sort, and group controls into compact pills. See [Customization](/docs/customization#minimizable-blocks).
 - **Lightweight & Multi-Arch:** Built with Go and a minimal Alpine base, the Docker image is small and compatible with `amd64` and `arm64` architectures.
 - **Multi-Language Support:** Available in e.g. English, German, Dutch and French. See [Weblate](https://hosted.weblate.org/projects/trala/) for all available languages.
 - **Custom CSS:** Restyle the dashboard or hide individual interface elements by mounting your own stylesheet. See [Customization](/docs/customization).

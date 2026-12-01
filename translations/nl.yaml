@@ -47,3 +47,24 @@ expand_collapse_all: "Alles uit-/samenvouwen"
 uncategorized: "Niet gecategoriseerd"
 mix_services: Combineer hosts
 unknown: Onbekend
+
+# Tooltip for the button that minimizes a dashboard block
+minimize: "Minimaliseren"
+
+# Tooltip for restoring a minimized dashboard block
+restore: "Herstellen"
+
+# Label for the minimized sort controls pill
+sort: "Sorteren"
+
+# Label for the minimized group controls pill
+groups: "Groepen"
+
+# Hint shown on first run explaining the hold-to-customize gesture
+customize_hint: "Houd een sectie ingedrukt om aan te passen. Druk op C om te wisselen."
+
+# Button that dismisses the first-run customize hint
+got_it: "Begrepen"
+
+# Button that exits customize mode
+done: "Klaar"
