@@ -99,6 +99,7 @@ Hide the search bar, sort controls, greeting, and footer:
 ### Example: hide only the greeting
 
 ```css
+/* /config/custom.css */
 #greeting-header {
   display: none;
 }
@@ -107,6 +108,7 @@ Hide the search bar, sort controls, greeting, and footer:
 ### Example: hide the logo
 
 ```css
+/* /config/custom.css */
 #logo {
   display: none;
 }
@@ -135,6 +137,7 @@ Host and group containers only exist in multi-host and grouped views respectivel
 ### Example: restyle service tiles
 
 ```css
+/* /config/custom.css */
 /* Round the tiles more and give them a subtle accent */
 .service-tile {
   border-radius: 1rem;
@@ -183,6 +186,7 @@ These class names are a stable interface for custom CSS and will not change betw
 The close buttons only appear while customize mode is active. To keep them visible at all times without entering customize mode:
 
 ```css
+/* /config/custom.css */
 .ui-minimize-btn {
   opacity: 1;
   scale: 1;
@@ -193,6 +197,7 @@ The close buttons only appear while customize mode is active. To keep them visib
 ### Example: reposition the pill cluster
 
 ```css
+/* /config/custom.css */
 #minimized-controls {
   top: 0.5rem;
   right: 0.5rem;
@@ -205,6 +210,7 @@ The close buttons only appear while customize mode is active. To keep them visib
 Because your stylesheet loads last, you can override the built-in Tailwind utilities with your own selectors. For example, to change the accent colour of the logo:
 
 ```css
+/* /config/custom.css */
 .logo-font {
   color: #8b5cf6;
 }

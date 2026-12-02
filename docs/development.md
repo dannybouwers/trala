@@ -184,6 +184,7 @@ docker pull ghcr.io/dannybouwers/trala:dev-pr-215
 To run a PR image with the demo stack, replace the `trala` service's `build: ../.` line in `demo/docker-compose.yml` with the dev image:
 
 ```yaml
+# docker-compose.yml
 services:
   trala:
     image: ghcr.io/dannybouwers/trala:dev-pr-215

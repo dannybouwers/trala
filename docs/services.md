@@ -9,6 +9,7 @@ Hide specific services from appearing in the dashboard by specifying router name
 ### Excluding Routers
 
 ```yaml
+# configuration.yml
 services:
   exclude:
     routers:
@@ -26,6 +27,7 @@ Wildcard patterns are supported:
 Hide services based on their entrypoint:
 
 ```yaml
+# configuration.yml
 services:
   exclude:
     entrypoints:
@@ -40,6 +42,7 @@ Customize display names and icons for your services.
 ### Override Display Name and Icon
 
 ```yaml
+# configuration.yml
 services:
   overrides:
     - service: "firefly-core"
@@ -54,6 +57,7 @@ services:
 ### Override Icon Only
 
 ```yaml
+# configuration.yml
 services:
   overrides:
     - service: "plex"
@@ -66,6 +70,7 @@ services:
 ### Override with Group Assignment
 
 ```yaml
+# configuration.yml
 services:
   overrides:
     - service: "unifi-controller"

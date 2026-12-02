@@ -9,6 +9,7 @@ Add custom services that aren't managed by Traefik. This is useful for adding ex
 The simplest manual service configuration. TraLa automatically detects the icon based on the service name and assigns it to a group based on auto-detection.
 
 ```yaml
+# configuration.yml
 services:
   manual:
     - name: "Reddit"
@@ -20,6 +21,7 @@ services:
 Use a specific icon from the selfh.st icon repository and assign to a custom group.
 
 ```yaml
+# configuration.yml
 services:
   manual:
     - name: "GitHub"
@@ -33,6 +35,7 @@ services:
 Use an external icon URL for services not in the selfh.st repository.
 
 ```yaml
+# configuration.yml
 services:
   manual:
     - name: "The Verge"
