@@ -5,6 +5,12 @@ import path from 'path';
 const src = path.resolve('../docs');
 const dest = path.resolve('./src/content/docs/docs');
 
+// Docs media lives in the docs tree. It is copied into the website at build
+// time so the two stay independent and the website can be extracted later.
+const mediaSrc = path.join(src, '_media');
+const assetsDest = path.resolve('./src/assets');
+const publicMediaDest = path.resolve('./public/_media');
+
 // Sidebar labels (mirrors the old src/data/docs.ts nav order/labels).
 const titles = {
   README: 'Quick Start',
@@ -21,14 +27,20 @@ const titles = {
   development: 'Development',
 };
 
-// Recreate the destination and wipe previously generated markdown only.
-if (fs.existsSync(dest)) {
-  fs.readdirSync(dest)
-    .filter((f) => f.endsWith('.md'))
-    .forEach((f) => fs.rmSync(path.join(dest, f)));
-} else {
-  fs.mkdirSync(dest, { recursive: true });
+// Recreate a generated directory. A symlink is unlinked rather than followed, so
+// a stale media symlink can never wipe the docs sources.
+function resetDir(dir) {
+  try {
+    const stat = fs.lstatSync(dir);
+    if (stat.isSymbolicLink()) fs.unlinkSync(dir);
+    else fs.rmSync(dir, { recursive: true, force: true });
+  } catch {
+    // Directory does not exist yet.
+  }
+  fs.mkdirSync(dir, { recursive: true });
 }
+
+resetDir(dest);
 
 const files = fs.readdirSync(src).filter((f) => f.endsWith('.md'));
 files.forEach((f) => {
@@ -49,5 +61,22 @@ files.forEach((f) => {
   fs.writeFileSync(path.join(dest, outName), `---\ntitle: ${title}\n---\n\n${body}\n`);
   console.log(`Copied ${f} -> ${outName}`);
 });
+
+// Copy docs media into the website: everything under src/assets for image
+// imports, and the logo into public/ for the favicon.
+resetDir(assetsDest);
+resetDir(publicMediaDest);
+if (fs.existsSync(mediaSrc)) {
+  for (const f of fs.readdirSync(mediaSrc)) {
+    const from = path.join(mediaSrc, f);
+    if (!fs.statSync(from).isFile()) continue;
+    fs.copyFileSync(from, path.join(assetsDest, f));
+  }
+  const logo = path.join(mediaSrc, 'gopher.svg');
+  if (fs.existsSync(logo)) {
+    fs.copyFileSync(logo, path.join(publicMediaDest, 'gopher.svg'));
+  }
+  console.log(`Copied media from ${mediaSrc}`);
+}
 
 console.log(`Copied ${files.length} docs files`);

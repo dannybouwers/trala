@@ -15,9 +15,9 @@ A modern, dynamic dashboard for Traefik services.
 
 ## Screenshots
 
-![TraLa Dashboard in Light Mode](website/src/assets/trala-light.png "TraLa dashboard showing Traefik services in light mode with a clean grid layout")
+![TraLa Dashboard in Light Mode](docs/_media/trala-light.png "TraLa dashboard showing Traefik services in light mode with a clean grid layout")
 
-![TraLa Dashboard in Dark Mode](website/src/assets/trala-dark.png "TraLa dashboard showing Traefik services in dark mode with a responsive grid")
+![TraLa Dashboard in Dark Mode](docs/_media/trala-dark.png "TraLa dashboard showing Traefik services in dark mode with a responsive grid")
 
 ## 🚀 Quick Start
 
