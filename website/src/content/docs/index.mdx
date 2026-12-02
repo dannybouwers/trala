@@ -1,0 +1,128 @@
+---
+title: TraLa
+description: "A beautiful, self-updating dashboard for the services behind your Traefik reverse proxy. One Docker image and your Traefik API URL — that's it."
+template: splash
+pagefind: false
+hero:
+  title: TraLa
+  tagline: Your Traefik services, discovered automatically and turned into a beautiful homepage. No dashboard YAML to babysit.
+  actions:
+    - text: Get started
+      link: /docs/
+      icon: right-arrow
+      variant: primary
+    - text: View on GitHub
+      link: https://github.com/dannybouwers/trala
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+import { Image } from 'astro:assets';
+import screenshotLight from '../../assets/trala-light.png';
+import screenshotDark from '../../assets/trala-dark.png';
+
+<div class="not-content overflow-hidden rounded-xl shadow-xl ring-1 ring-black/5 dark:ring-white/10">
+
+<Image
+	src={screenshotLight}
+	alt="The TraLa dashboard: discovered Traefik services grouped into categories, in light mode"
+	class="dark:sl-hidden h-auto w-full align-bottom"
+	widths={[640, 960, 1280]}
+	sizes="(min-width: 72rem) 1080px, 92vw"
+/>
+
+<Image
+	src={screenshotDark}
+	alt="The TraLa dashboard: discovered Traefik services grouped into categories, in dark mode"
+	class="light:sl-hidden h-auto w-full align-bottom"
+	widths={[640, 960, 1280]}
+	sizes="(min-width: 72rem) 1080px, 92vw"
+/>
+
+</div>
+
+<blockquote class="pull-quote">
+
+**Traefik already knows every service you're running.** TraLa reads that router table and turns it into a homepage — add a container and it appears, with a real icon, in the right group. Nothing to keep in sync.
+
+</blockquote>
+
+<CardGrid>
+	<Card title="Skip TraLa if…" icon="close">
+
+	- You enjoy hand-maintaining a dashboard YAML every time you add a container — Homer, Heimdall and Dasherr are great at that.
+	- You don't run Traefik; nginx, Caddy and HAProxy give it nothing to read.
+	- You need uptime monitoring, response-time graphs or alerting — reach for Uptime Kuma or Gatus.
+	- You need built-in authentication or per-user access control — TraLa leaves that to your reverse proxy.
+
+	</Card>
+	<Card title="TraLa is for you if…" icon="approve-check-circle">
+
+	- Traefik is already your source of truth.
+	- You want services to show up on their own.
+	- You want "one image + an API URL" and nothing else.
+	- You run amd64 or arm64 homelab hardware.
+	- Your stack is mostly common self-hosted apps that already live in the selfh.st catalog.
+
+	</Card>
+</CardGrid>
+
+## What it does
+
+<CardGrid stagger>
+	<Card title="Auto-discovery" icon="rocket">
+		Reads HTTP routers from the Traefik API. Add a service and it shows up.
+	</Card>
+	<Card title="Automatic icons" icon="star">
+		Matched from selfh.st/icons, so nothing needs curating.
+	</Card>
+	<Card title="Smart grouping" icon="open-book">
+		Services cluster by category using selfh.st/apps tags.
+	</Card>
+	<Card title="Zero-loss overrides" icon="setting">
+		Live filter and sort by name, URL or priority; every automatic behavior can be overridden in one YAML file.
+	</Card>
+	<Card title="Light &amp; dark, translated" icon="moon">
+		Follows your OS theme; ships in English, German and Dutch.
+	</Card>
+	<Card title="Runs anywhere" icon="laptop">
+		One Go/Alpine container, multi-arch for amd64 and arm64, MIT-licensed.
+	</Card>
+</CardGrid>
+
+<blockquote class="pull-quote">
+
+Everything can be automatic — nothing has to be. Icons, groups, names, ordering, priority and visibility are all overridable in a single YAML file, so **you never have to live with the flaws of a robot.**
+
+</blockquote>
+
+## Running in a minute
+
+Point TraLa at your Traefik API and it takes over from there.
+
+```yaml title="docker-compose.yml"
+services:
+  trala:
+    image: ghcr.io/dannybouwers/trala:latest
+    environment:
+      - TRAEFIK_API_HOST=http://traefik:8080
+```
+
+Traefik's API must be reachable from the TraLa container (`--api.insecure=true`). For anything internet-facing, read [Secure Traefik](/docs/secure_traefik/).
+
+<LinkButton href="/docs/setup/">Setup guide</LinkButton>
+<LinkButton href="/docs/configuration/">Configuration</LinkButton>
+
+## How it stacks up
+
+| Tool | Discovery | Config you maintain |
+| --- | --- | --- |
+| **TraLa** | Traefik API, automatic | one env var |
+| Homarr | integrations | grows with features |
+| Homer / Heimdall / Dasherr | none (manual) | a YAML entry per service |
+| Traefik dashboard | Traefik API | built-in, ops/debugging |
+
+The Traefik dashboard is complementary — it handles routing and middleware, not a service homepage.
+
+<LinkButton href="https://github.com/dannybouwers/trala" icon="external">View on GitHub</LinkButton>

@@ -78,4 +78,5 @@ Override automatic grouping by manually assigning services to groups. See [Servi
 | `GROUPING_TAG_FREQUENCY_THRESHOLD` | Tag frequency threshold (0.0-1.0) | `0.9` |
 | `GROUPING_MIN_SERVICES_PER_GROUP` | Minimum services per group | `2` |
 
+> [!NOTE]
 > `GROUPED_COLUMNS` is a deprecated alias of `GROUPING_COLUMNS`.

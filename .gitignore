@@ -5,4 +5,6 @@
 .env
 /local
 /plans
-/website/src/content/docs
+/website/src/content/docs/docs
+/website/src/assets
+/website/public/_media

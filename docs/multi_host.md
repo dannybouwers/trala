@@ -47,6 +47,7 @@ TraLa accepts three equivalent formats for the `traefik` block. All of them are 
 ### 1. Explicit `instances` list (recommended)
 
 ```yaml
+# configuration.yml
 traefik:
   instances:
     - api_host: http://traefik:8080
@@ -56,6 +57,7 @@ traefik:
 ### 2. Bare list (no `instances` key)
 
 ```yaml
+# configuration.yml
 traefik:
   - api_host: http://traefik:8080
   - api_host: http://traefik-arr:8080
@@ -64,6 +66,7 @@ traefik:
 ### 3. Legacy single-instance format
 
 ```yaml
+# configuration.yml
 traefik:
   api_host: http://traefik:8080
   insecure_skip_verify: false
@@ -128,6 +131,7 @@ The **Mix Hosts** button (available only in multi-host mode) combines all servic
 Manual services are assigned to a host too. If you don't specify one, a manual service is attached to the first configured instance. Use the `host` option to pin it to a specific instance by name:
 
 ```yaml
+# configuration.yml
 services:
   manual:
     - name: "GitHub"
@@ -140,6 +144,7 @@ See [Manual Services](/docs/manual_services) for all available options.
 ## Example: public and arr proxies
 
 ```yaml
+# configuration.yml
 environment:
   traefik:
     instances:

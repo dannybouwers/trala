@@ -7,7 +7,7 @@ TraLa can be configured using a YAML configuration file and environment variable
 A sample configuration file:
 
 ```yaml
-# TraLa Configuration File
+# configuration.yml
 version: 4.0
 
 # Environment settings
@@ -156,6 +156,7 @@ TraLa connects to one or more [Traefik instances](/docs/multi_host). Both the le
 ### Single Instance (legacy)
 
 ```yaml
+# configuration.yml
 environment:
   traefik:
     api_host: http://traefik:8080
@@ -170,6 +171,7 @@ environment:
 ### Multiple Instances
 
 ```yaml
+# configuration.yml
 environment:
   traefik:
     instances:

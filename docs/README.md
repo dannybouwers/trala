@@ -29,6 +29,7 @@ Everything automatic can be overwritten with a single YAML configuration file, p
 Get TraLa up and running in minutes. Add TraLa to your existing `docker-compose.yml`:
 
 ```yaml
+# docker-compose.yml
 services:
   traefik:
     image: "traefik"

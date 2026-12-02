@@ -26,6 +26,7 @@ TraLa is available on both GitHub Container Registry (primary) and Docker Hub (s
 Add TraLa to your existing `docker-compose.yml`:
 
 ```yaml
+# docker-compose.yml
 services:
   traefik:
     image: "traefik:v3.0"
@@ -217,6 +218,7 @@ Now that you have TraLa running, explore these features to customize your dashbo
 
 3. Enable debug logging:
    ```yaml
+   # docker-compose.yml
    environment:
      - LOG_LEVEL=debug
    ```
@@ -232,6 +234,7 @@ Now that you have TraLa running, explore these features to customize your dashbo
 Ensure TraLa and Traefik are on the same Docker network:
 
 ```yaml
+# docker-compose.yml
 networks:
   traefik-net:
     driver: bridge
