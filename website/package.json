@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "prebuild": "node scripts/copy-docs.mjs",
+    "predev": "node scripts/copy-docs.mjs",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "npm run prebuild && astro build",
@@ -11,15 +12,14 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.3",
-    "@astrojs/mdx": "^8.1.0",
+    "@astrojs/starlight": "^0.43.2",
+    "@astrojs/starlight-tailwind": "^5.0.0",
+    "@fontsource/roboto": "^5.3.0",
+    "@fontsource/roboto-slab": "^5.3.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.0",
-    "remark-github-alerts": "^0.1.1",
+    "starlight-github-alerts": "^0.5.0",
     "tailwindcss": "^4.3.3"
-  },
-  "devDependencies": {
-    "@tailwindcss/typography": "^0.5.4"
   },
   "allowScripts": {
     "esbuild@0.28.1": true,
