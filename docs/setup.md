@@ -189,7 +189,6 @@ Now that you have TraLa running, explore these features to customize your dashbo
 | **Smart Grouping** | Auto-group services by tags | [Grouping](/docs/grouping) |
 | **Manual Services** | Add custom services and assign groups | [Manual Services](/docs/manual_services) |
 | **Multi-Host** | Aggregate services from multiple Traefik instances | [Multi-Host](/docs/multi_host) |
-
 | **Custom Icons** | Use selfh.st icons or your own | [Icons](/docs/icons) |
 | **Customization** | Custom CSS and hiding interface elements | [Customization](/docs/customization) |
 | **External Search** | Configure search engine | [Search](/docs/search) |
