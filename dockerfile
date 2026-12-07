@@ -35,7 +35,7 @@ COPY internal internal/
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags "-X main.version=${VERSION} -X main.commit=${COMMIT} -X main.buildTime=${BUILD_TIME}" -o /server ./cmd/server/
 
 ### STAGE 3: Download bundled data
-FROM alpine:3.24 AS downloader
+FROM alpine:3.25 AS downloader
 
 WORKDIR /app
 
@@ -45,7 +45,7 @@ ADD https://raw.githubusercontent.com/selfhst/cdn/refs/heads/main/directory/inte
 
 ### STAGE 4: Production ###
 # Start with a minimal Alpine image
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Set a working directory
 WORKDIR /app
