@@ -96,6 +96,8 @@ Pull requests that change application code automatically build a dev container i
 - **Fork PRs** publish only after a maintainer adds the `dev-build` label. Publishing is driven by a separate workflow run, so the maintainer must add the label and then re-run the latest **Dev Image Build** run for that PR (Actions → the run → *Re-run jobs*). Later pushes then publish automatically while the label stays applied.
 - **Bot PRs** (Renovate, Weblate, …) never publish images.
 
+A dev image is built only when a PR changes files that end up in the image (`dockerfile`, `go.mod`/`go.sum`, `cmd/`, `internal/`, `web/`, `translations/`). Documentation, website, and demo changes do not trigger a build. If your PR adds a **new** top-level path that belongs in the image, add it to the `paths` list in [`.github/workflows/dev-image-build.yml`](.github/workflows/dev-image-build.yml) in the same pull request — because the build workflow runs from your branch, that edit applies to your own PR's build, so you never need to ask a maintainer to add it.
+
 Images are tagged with the pull request number:
 
 ```bash
