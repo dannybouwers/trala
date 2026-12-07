@@ -1,6 +1,6 @@
 error: Упс, что-то пошло не так.
 search: Поиск
-clear_search: Очистить поисковую строку
+clear_search: Очистить поиск
 search_placeholder: Отфильтровать сервисы или найти в сети…
 fetch_error: Не могу загрузить сервисы.
 title: TraLa - главная страница Traefik
@@ -12,7 +12,14 @@ greeting_afternoon: Добрый день
 greeting_evening: Добрый вечер
 grouping: Группировка
 expand_collapse_all: Развернуть/Свернуть все
-unknown: Неизвестная
+unknown: Неизвестно
 mix_services: Смешать хосты
 uncategorized: Без категории
 url: URL
+minimize: Минимизировать
+restore: Восстановить
+done: Готово
+groups: Группы
+customize_hint: Удерживайте элемент для настройки. Нажмите C для переключения.
+got_it: Понятно
+sort: Сортировка
