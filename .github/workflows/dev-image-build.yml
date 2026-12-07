@@ -13,17 +13,29 @@ name: Dev Image Build
 on:
   pull_request:
     types: [opened, synchronize, reopened]
-    # Skip builds for non-application changes. Paths listed in .gitignore
-    # (plans/, local/, .kilo/, .kilocode/, .vscode/) can never appear in a PR
-    # diff, so they are intentionally not listed. Do NOT ignore
-    # .github/workflows/** so workflow changes still produce a build.
-    paths-ignore:
-      - 'docs/**'
-      - 'website/**'
-      - 'demo/**'
-      - '**/*.md'
-      - 'LICENSE'
-      - '.github/renovate.json'
+    # Only build when a file that actually ends up in the image changes.
+    # This is an allowlist (not paths-ignore) so unrelated edits — docs/,
+    # website/, demo/, *.md, LICENSE, .gitignore, *.json — can never trigger a
+    # build. The Dockerfile consumes exactly these paths (.git is always
+    # present and used for VCS stamping, so it needs no entry).
+    #
+    # Self-service: if a PR adds a *new* top-level path that belongs in the
+    # image, add it here in the same PR. This workflow runs from the PR head
+    # (pull_request), so the edit applies to that PR's own build and no
+    # maintainer action is needed. Adding image content always requires an
+    # edit to the Dockerfile too — which is listed below — so this can only
+    # drift for a later PR that touches a path added earlier without also
+    # updating this list.
+    paths:
+      - 'dockerfile'
+      - 'go.mod'
+      - 'go.sum'
+      - 'cmd/**'
+      - 'internal/**'
+      - 'web/**'
+      - 'translations/**'
+      # Workflow changes still build so the pipeline itself can be exercised.
+      - '.github/workflows/**'
 
 permissions:
   contents: read
