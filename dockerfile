@@ -1,5 +1,5 @@
 ### STAGE 1: Build Tailwind CSS ###
-FROM node:26.14.0-alpine AS tailwind-builder
+FROM node:26.15.0-alpine AS tailwind-builder
 
 WORKDIR /app
 
